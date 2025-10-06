@@ -1,0 +1,8 @@
+/* You can add global styles to this file, and also import other style files */
+/* attention : sujet avait "heighlight" par erreur — on utilise "highlight" */
+.highlight {
+  background-color: yellow;
+  padding: 10px;
+  border: 1px solid black;
+}
+
