@@ -1,0 +1,141 @@
+<!-- Supprimer la partie Search si elle n'est pas demandée -->
+<!-- <label for="">Search:</label><input type="text" [formControl]="searchInput" /> -->
+
+<form [formGroup]="eventForm" (ngSubmit)="onSubmit()" class="form-group">
+  
+  <!-- Champ Titre -->
+  <div class="mb-3">
+    <label for="titre" class="form-label">Titre *</label>
+    <input 
+      id="titre" 
+      formControlName="title" 
+      class="form-control"
+      placeholder="Entrez le titre de l'événement"/>
+    
+    <div class="text-danger small">
+      <span *ngIf="eventForm.get('title')?.errors?.['required'] && eventForm.get('title')?.touched">
+        Le titre est obligatoire
+      </span>
+      <span *ngIf="eventForm.get('title')?.errors?.['minlength'] && eventForm.get('title')?.touched">
+        Le titre doit contenir au moins 5 caractères
+      </span>
+      <span *ngIf="eventForm.get('title')?.errors?.['pattern'] && eventForm.get('title')?.touched">
+        Le titre ne doit contenir que des lettres
+      </span>
+    </div>
+  </div>
+
+  <!-- Champ Description -->
+  <div class="mb-3">
+    <label for="description" class="form-label">Description *</label>
+    <textarea 
+      id="description" 
+      formControlName="description" 
+      class="form-control"
+      rows="4"
+      placeholder="Décrivez votre événement en détail"></textarea>
+    
+    <div class="text-danger small">
+      <span *ngIf="eventForm.get('description')?.errors?.['required'] && eventForm.get('description')?.touched">
+        La description est obligatoire
+      </span>
+      <span *ngIf="eventForm.get('description')?.errors?.['minlength'] && eventForm.get('description')?.touched">
+        La description doit contenir au moins 30 caractères
+      </span>
+    </div>
+  </div>
+
+  <!-- Champ Date -->
+  <div class="mb-3">
+    <label for="date" class="form-label">Date de l'événement *</label>
+    <input 
+      type="date" 
+      id="date" 
+      formControlName="date" 
+      class="form-control"/>
+    
+    <div class="text-danger small">
+      <span *ngIf="eventForm.get('date')?.errors?.['required'] && eventForm.get('date')?.touched">
+        La date est obligatoire
+      </span>
+      <span *ngIf="eventForm.get('date')?.errors?.['futureDateInvalid']">
+        {{ eventForm.get('date')?.errors?.['futureDateInvalid'] }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Champ Prix -->
+  <div class="mb-3">
+    <label for="price" class="form-label">Prix *</label>
+    <input 
+      type="text" 
+      id="price" 
+      formControlName="price" 
+      class="form-control"
+      placeholder="Ex: 25 ou 25.50"/>
+    
+    <div class="text-danger small">
+      <span *ngIf="eventForm.get('price')?.errors?.['required'] && eventForm.get('price')?.touched">
+        Le prix est obligatoire
+      </span>
+      <span *ngIf="eventForm.get('price')?.errors?.['pattern'] && eventForm.get('price')?.touched">
+        Le prix doit contenir uniquement des chiffres et des points
+      </span>
+    </div>
+  </div>
+
+  <!-- Champ Nombre de places -->
+  <div class="mb-3">
+    <label for="nbPlaces" class="form-label">Nombre de places *</label>
+    <input 
+      type="number" 
+      id="nbPlaces" 
+      formControlName="nbPlaces" 
+      class="form-control"
+      min="1" 
+      max="100"
+      placeholder="Entre 1 et 100"/>
+    
+    <div class="text-danger small">
+      <span *ngIf="eventForm.get('nbPlaces')?.errors?.['required'] && eventForm.get('nbPlaces')?.touched">
+        Le nombre de places est obligatoire
+      </span>
+      <span *ngIf="eventForm.get('nbPlaces')?.errors?.['pattern'] && eventForm.get('nbPlaces')?.touched">
+        Le nombre de places doit être entre 1 et 100
+      </span>
+    </div>
+  </div>
+
+  <!-- Champ Image -->
+  <div class="mb-3">
+    <label for="image" class="form-label">Image (URL)</label>
+    <input 
+      type="text" 
+      id="image" 
+      formControlName="image" 
+      class="form-control"
+      placeholder="URL de l'image de l'événement"/>
+    <div class="form-text">Optionnel - Entrez l'URL d'une image pour votre événement</div>
+  </div>
+
+  <!-- SUPPRIMER les champs qui ne sont pas demandés -->
+  <!-- 
+  <div formGroupName="Place">
+    <label for="">Gov</label>
+    <input type="text" formControlName="gov" id="" class="form-control"/>
+    ...
+  </div>
+
+  <div formArrayName="Fields">
+    ...
+  </div>
+  -->
+
+  <!-- Bouton de soumission -->
+  <button 
+    type="submit" 
+    class="btn btn-primary"
+    [disabled]="eventForm.invalid">
+    Ajouter l'événement
+  </button>
+</form>
